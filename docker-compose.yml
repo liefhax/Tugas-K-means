@@ -1,0 +1,12 @@
+x-pg: &pg
+  image: postgres:16
+  environment:
+    POSTGRES_PASSWORD: rahasia
+    POSTGRES_DB: gempa
+  command: ["postgres", "-c", "wal_level=logical"]
+services:
+  koordinator: *pg
+  site1: *pg
+  site2: *pg
+  site3: *pg
+  replika: *pg
